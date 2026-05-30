@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Piza Soluções | Área do Cliente</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: linear-gradient(135deg, #0a1929 0%, #0a2e5c 50%, #0a4d8c 100%); min-height: 100vh; color: #fff; }
+        .login-fullscreen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; position: relative; overflow: hidden; }
+        .login-container { position: relative; z-index: 1; width: 100%; max-width: 440px; animation: slideUp 0.6s ease-out; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .login-header { text-align: center; margin-bottom: 35px; }
+        .login-brand { font-size: 36px; font-weight: 800; letter-spacing: 4px; margin-bottom: 8px; }
+        .login-brand .piza { color: #7ab3c8; }
+        .login-brand .solucoes { color: #ffffff; }
+        .login-subtitle { font-size: 13px; color: rgba(255,255,255,0.6); letter-spacing: 3px; text-transform: uppercase; }
+        .login-card { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border-radius: 28px; padding: 35px 30px; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        .login-card h2 { text-align: center; margin-bottom: 30px; font-size: 22px; color: #fff; font-weight: 600; }
+        .input-icon-group { margin-bottom: 22px; position: relative; }
+        .input-icon-group .icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 18px; color: rgba(255,255,255,0.5); z-index: 2; pointer-events: none; }
+        .input-icon-group input { width: 100%; padding: 16px 16px 16px 48px; background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.15); border-radius: 16px; font-size: 16px; color: #fff; font-family: inherit; transition: all 0.3s ease; outline: none; }
+        .input-icon-group input::placeholder { color: rgba(255,255,255,0.35); }
+        .input-icon-group input:focus { border-color: #7ab3c8; background: rgba(255,255,255,0.1); box-shadow: 0 0 0 4px rgba(122,179,200,0.1); }
+        .password-wrapper { position: relative; }
+        .password-wrapper .icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 18px; color: rgba(255,255,255,0.5); z-index: 2; pointer-events: none; }
+        .toggle-password { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 18px; background: none; border: none; padding: 8px; color: rgba(255,255,255,0.5); z-index: 2; }
+        .btn-primary { background: linear-gradient(135deg, #7ab3c8, #0a4d8c); color: white; width: 100%; padding: 16px; border-radius: 16px; font-size: 17px; font-weight: 700; cursor: pointer; border: none; margin-top: 10px; transition: all 0.3s ease; }
+        .btn-primary:active { transform: scale(0.98); }
+        .login-links { text-align: center; margin-top: 25px; display: flex; flex-direction: column; gap: 12px; }
+        .login-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; cursor: pointer; }
+        .login-links a:hover { color: #7ab3c8; }
+        .divider { display: flex; align-items: center; gap: 15px; margin: 25px 0; color: rgba(255,255,255,0.3); font-size: 12px; }
+        .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.15); }
+        .error-message { background: rgba(220,53,69,0.2); border: 1px solid rgba(220,53,69,0.3); color: #ff6b6b; padding: 12px 16px; border-radius: 12px; margin-bottom: 20px; text-align: center; font-size: 14px; }
+        .success-message { background: rgba(40,167,69,0.2); border: 1px solid rgba(40,167,69,0.3); color: #51cf66; padding: 12px 16px; border-radius: 12px; margin-bottom: 20px; text-align: center; font-size: 14px; }
+        .remember-me { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; color: rgba(255,255,255,0.6); font-size: 13px; cursor: pointer; }
+        .cadastro-fullscreen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: linear-gradient(135deg, #0a1929 0%, #0a2e5c 50%, #0a4d8c 100%); }
+        .cadastro-card { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border-radius: 28px; padding: 35px 30px; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 20px 60px rgba(0,0,0,0.3); width: 100%; max-width: 440px; animation: slideUp 0.6s ease-out; }
+        .cadastro-card h2 { text-align: center; margin-bottom: 30px; font-size: 22px; color: #fff; }
+        header { background: linear-gradient(135deg, #0a2e5c 0%, #0a4d8c 100%); padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); position: sticky; top: 0; z-index: 100; }
+        .header-container { max-width: 700px; margin: 0 auto; text-align: center; }
+        .logo-text { font-size: 32px; font-weight: bold; letter-spacing: 3px; }
+        .logo-text .piza { color: #7ab3c8; }
+        .logo-text .solucoes { color: white; }
+        .slogan { font-size: 12px; color: #b8d4f0; text-align: center; margin-top: 5px; letter-spacing: 2px; }
+        .container { max-width: 700px; margin: 0 auto; padding: 20px; }
+        .user-info { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 14px 20px; border-radius: 60px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1); position: relative; }
+        .user-actions { display: flex; gap: 12px; align-items: center; }
+        .config-btn { background: rgba(255,255,255,0.15); color: white; border: none; padding: 10px; border-radius: 50%; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; transition: all 0.2s; }
+        .config-btn:hover { background: rgba(255,255,255,0.3); transform: rotate(90deg); }
+        .logout-btn { background: rgba(220,53,69,0.8); color: white; border: none; padding: 8px 20px; border-radius: 40px; cursor: pointer; font-weight: bold; font-size: 13px; }
+        
+        .config-menu {
+            position: absolute;
+            top: 70px;
+            right: 20px;
+            background: linear-gradient(135deg, #0a2e5c, #0a4d8c);
+            border-radius: 20px;
+            padding: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.2);
+            z-index: 200;
+            display: none;
+            flex-direction: column;
+            min-width: 140px;
+        }
+        .config-menu.show { display: flex; }
+        .config-menu button {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 12px 16px;
+            text-align: left;
+            cursor: pointer;
+            border-radius: 12px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+        }
+        .config-menu button:hover { background: rgba(255,255,255,0.15); }
+        
+        .historico-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 1500;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+        .historico-modal-content {
+            background: linear-gradient(135deg, #0a2e5c, #0a4d8c);
+            border-radius: 32px;
+            width: 90%;
+            max-width: 550px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 24px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: slideUp 0.3s ease;
+        }
+        .historico-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+        .historico-modal-header h2 {
+            font-size: 24px;
+            color: #ffd966;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .close-historico-modal {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .close-historico-modal:hover { background: rgba(255,255,255,0.3); transform: scale(1.05); }
+        .historico-modal-body {
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+        
+        .historico-item {
+            background: rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-left: 4px solid #ff9800;
+            position: relative;
+        }
+        .historico-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.6);
+        }
+        .historico-data { color: #7ab3c8; }
+        .historico-status { background: #25d366; color: white; padding: 2px 10px; border-radius: 20px; font-size: 10px; }
+        .historico-servicos { font-size: 13px; margin-bottom: 10px; }
+        .historico-total { color: #ffd966; font-weight: bold; font-size: 14px; }
+        .delete-historico {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(220,53,69,0.8);
+            border: none;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .delete-historico:hover { background: #c0392b; transform: scale(1.05); }
+        .empty-historico {
+            text-align: center;
+            padding: 40px;
+            color: rgba(255,255,255,0.5);
+        }
+        
+        .cart-fab {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        .cart-fab:hover { transform: scale(1.05); }
+        .cart-fab span { font-size: 28px; }
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff9800;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #fff;
+        }
+        
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+        .cart-modal-content {
+            background: linear-gradient(135deg, #0a2e5c 0%, #0a4d8c 100%);
+            border-radius: 32px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 24px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: slideUp 0.3s ease;
+        }
+        .cart-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+        .cart-modal-header h2 {
+            font-size: 24px;
+            color: #ffd966;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .close-modal {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .close-modal:hover { background: rgba(255,255,255,0.3); transform: scale(1.05); }
+        .cart-modal-items {
+            max-height: 50vh;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        .cart-modal-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px dashed rgba(255,255,255,0.1);
+        }
+        .cart-modal-item-info h4 { margin: 0 0 5px 0; font-size: 16px; padding: 0; border: none; color: #fff; }
+        .cart-modal-item-info p { font-size: 12px; color: #7ab3c8; margin: 0; }
+        .cart-modal-item-actions { display: flex; align-items: center; gap: 12px; }
+        .cart-modal-item-actions button {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .cart-modal-total {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 20px;
+            text-align: right;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 15px 0;
+            color: #ffd966;
+        }
+        .cart-modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        .cart-modal-actions button {
+            flex: 1;
+            padding: 14px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-whatsapp-modal { background: linear-gradient(135deg, #25d366, #128c7e); color: white; }
+        .btn-clear-modal { background: linear-gradient(135deg, #c0392b, #e74c3c); color: white; }
+        .empty-cart-modal {
+            text-align: center;
+            padding: 40px 20px;
+            color: rgba(255,255,255,0.5);
+        }
+        
+        .visita-container {
+            background: linear-gradient(135deg, rgba(10,77,140,0.6), rgba(30,111,168,0.6));
+            border-radius: 20px;
+            padding: 12px 18px;
+            margin: 10px 0 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .visita-info .visita-preco { font-weight: bold; color: #ffd966; font-size: 18px; }
+        .btn-add-visita, .btn-remove-visita { border: none; padding: 8px 20px; border-radius: 40px; cursor: pointer; font-weight: bold; }
+        .btn-add-visita { background: linear-gradient(135deg, #ffd966, #ffb347); color: #0a4d8c; }
+        .btn-remove-visita { background: #c0392b; color: white; }
+        
+        .problema-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+        }
+        .problema-modal-content {
+            background: linear-gradient(135deg, #0a2e5c, #0a4d8c);
+            border-radius: 32px;
+            width: 90%;
+            max-width: 450px;
+            padding: 28px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .problema-modal-content h3 { margin-bottom: 20px; font-size: 22px; border-left-color: #ff9800; }
+        .problema-modal-content textarea {
+            width: 100%;
+            padding: 14px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            font-family: inherit;
+            resize: vertical;
+            margin: 15px 0;
+        }
+        .problema-modal-content textarea::placeholder { color: rgba(255,255,255,0.4); }
+        .problema-modal-actions { display: flex; gap: 12px; margin-top: 10px; }
+        .problema-modal-actions button { flex: 1; padding: 14px; border-radius: 40px; font-weight: bold; cursor: pointer; border: none; }
+        .btn-enviar-problema-modal { background: linear-gradient(135deg, #25d366, #128c7e); color: white; }
+        .btn-cancelar-modal { background: rgba(255,255,255,0.2); color: white; }
+        
+        .observacao-container { background: rgba(255,255,255,0.06); border-radius: 20px; padding: 18px; margin: 16px 0; border: 1px solid rgba(255,255,255,0.1); color: #fff; }
+        .observacao-opcoes { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+        .opcao-tag { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); border-radius: 40px; padding: 8px 16px; font-size: 13px; cursor: pointer; color: rgba(255,255,255,0.7); }
+        .opcao-tag.selected { background: #0a4d8c; color: #fff; border-color: #0a4d8c; }
+        .observacao-textarea { width: 100%; padding: 12px; border: 1px solid rgba(255,255,255,0.2); border-radius: 16px; font-family: inherit; font-size: 14px; resize: vertical; background: rgba(255,255,255,0.08); color: #fff; }
+        .city-badge { background: rgba(255,255,255,0.1); color: #fff; border-radius: 30px; padding: 8px 16px; font-size: 14px; font-weight: bold; display: inline-flex; align-items: center; gap: 8px; margin: 10px 0; border: 1px solid rgba(255,255,255,0.2); }
+        .footer-pagamento { margin-top: 30px; padding: 20px 0; text-align: center; border-top: 1px solid rgba(255,255,255,0.08); }
+        .footer-pagamento .titulo { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.3); margin-bottom: 12px; }
+        .footer-pagamento .icones { display: flex; justify-content: center; align-items: center; gap: 24px; flex-wrap: wrap; }
+        .footer-pagamento .icone-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(255,255,255,0.35); font-weight: 500; }
+        .footer-pagamento .icone-item span { font-size: 16px; opacity: 0.6; }
+        body.app-mode { background: linear-gradient(135deg, #0a1929 0%, #0a2e5c 50%, #0a4d8c 100%); min-height: 100vh; }
+        
+        .aviso-material {
+            font-size: 11px;
+            color: rgba(255,255,255,0.45);
+            background: rgba(0,0,0,0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            width: auto;
+        }
+
+        .arcond-banner {
+            background: linear-gradient(135deg, rgba(10,77,140,0.7), rgba(0,180,216,0.3));
+            border: 2px solid rgba(0,180,216,0.4);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #fff;
+        }
+        .arcond-banner .arcond-icon { font-size: 40px; }
+        .arcond-banner .arcond-text { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.5; }
+        .arcond-banner .arcond-text strong { color: #7ecff5; font-size: 15px; display: block; margin-bottom: 4px; }
+        
+        .produtos-inclusos {
+            background: rgba(37,211,102,0.2);
+            border: 1px solid #25d366;
+            border-radius: 16px;
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 13px;
+            color: #25d366;
+        }
+        .produtos-inclusos span { font-size: 14px; margin-right: 8px; }
+
+        @media (max-width: 600px) {
+            .card { flex-direction: column; align-items: stretch; gap: 10px; }
+            .login-brand { font-size: 28px; }
+            .login-card, .cadastro-card { padding: 25px 20px; }
+            .footer-pagamento .icones { gap: 16px; }
+            .arcond-banner { flex-direction: column; text-align: center; }
+            .cart-fab { width: 56px; height: 56px; bottom: 20px; right: 20px; }
+            .cart-fab span { font-size: 24px; }
+            .user-actions { gap: 8px; }
+            .config-btn { width: 36px; height: 36px; font-size: 16px; }
+        }
+
+        .servicos-categoria {
+            margin-top: 20px;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .categoria-header {
+            background: linear-gradient(135deg, rgba(10,77,140,0.8), rgba(10,45,80,0.9));
+            padding: 16px 20px;
+            border-radius: 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 18px;
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: all 0.2s;
+        }
+        .categoria-header:hover {
+            background: linear-gradient(135deg, rgba(10,90,150,0.9), rgba(10,55,95,0.9));
+            transform: scale(1.01);
+        }
+        .categoria-header span:first-child { display: flex; align-items: center; gap: 12px; }
+        .categoria-header .toggle-icon { font-size: 22px; transition: transform 0.3s; }
+        .categoria-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(0,0,0,0.2);
+            border-radius: 0 0 24px 24px;
+        }
+        .categoria-content.open {
+            max-height: 2000px;
+            padding: 16px 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-top: none;
+        }
+        .sub-categoria-title {
+            font-size: 16px;
+            color: #7ab3c8;
+            margin: 15px 0 10px 5px;
+            font-weight: bold;
+            border-left: 3px solid #ff9800;
+            padding-left: 12px;
+        }
+        
+        .categorias-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 15px 0 20px 0;
+            justify-content: center;
+        }
+        .cat-btn {
+            flex: 1;
+            min-width: 140px;
+            background: linear-gradient(135deg, #0a4d8c, #0e6ab0);
+            color: white;
+            padding: 14px 16px;
+            text-align: center;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+            transition: all 0.25s ease;
+            border: none;
+        }
+        .cat-btn.ar { background: linear-gradient(135deg, #0a3d6b, #0077b6); }
+        .cat-btn.outros { background: linear-gradient(135deg, #ff9800, #e67e22); }
+        @media (max-width: 500px) {
+            .cat-btn { min-width: 120px; font-size: 13px; padding: 12px 8px; }
+        }
+        
+        .card {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(10px);
+            padding: 16px 20px;
+            margin-bottom: 10px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+        }
+        .servico-info { flex: 1; }
+        .servico-nome { font-weight: 700; font-size: 15px; margin-bottom: 4px; color: #fff; }
+        .servico-preco { font-size: 13px; color: #7ab3c8; font-weight: 600; background: rgba(122,179,200,0.15); display: inline-block; padding: 2px 10px; border-radius: 30px; }
+        .descricao-servico { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 3px; }
+        .quantidade-control { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.08); padding: 5px 12px; border-radius: 48px; }
+        .quantidade-control button { border: none; border-radius: 40px; width: 32px; height: 32px; font-size: 18px; font-weight: bold; color: white; cursor: pointer; }
+        .quantidade-control button.minus { background: #c0392b; }
+        .quantidade-control button.plus { background: #0a4d8c; }
+        .quantidade-control span { min-width: 32px; text-align: center; font-weight: bold; font-size: 16px; color: #fff; }
+        
+        .outros-servicos-content {
+            background: rgba(0,0,0,0.2);
+            border-radius: 24px;
+            padding: 16px;
+            margin-top: 10px;
+        }
+        .outros-descricao {
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 16px;
+            padding-left: 5px;
+            border-left: 3px solid #ff9800;
+        }
+        .outros-textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            margin-bottom: 16px;
+        }
+        .outros-textarea:focus { outline: none; border-color: #7ab3c8; background: rgba(255,255,255,0.12); }
+        .outros-textarea::placeholder { color: rgba(255,255,255,0.4); }
+        .btn-outros-enviar {
+            background: linear-gradient(135deg, #ff9800, #e67e22);
+            color: white;
+            width: 100%;
+            padding: 14px;
+            border-radius: 60px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .contato-rodape {
+            margin: 30px 0 20px 0;
+            text-align: center;
+        }
+        .contato-rodape p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 10px;
+        }
+        .contato-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .contato-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 40px;
+            padding: 10px 20px;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+        .contato-btn:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-fullscreen">
+            <div class="login-container">
+                <div class="login-header">
+                    <div class="login-brand"><span class="piza">PIZA</span> <span class="solucoes">SOLUÇÕES</span></div>
+                    <div class="login-subtitle">Serviços • Automação • Qualidade</div>
+                </div>
+                <div class="login-card">
+                    <h2>🔐 Acesse sua conta</h2>
+                    <div id="login-error" class="error-message" style="display:none;"></div>
+                    <div class="input-icon-group"><span class="icon">👤</span><input type="text" id="login-nome" placeholder="Nome completo"></div>
+                    <div class="input-icon-group password-wrapper"><span class="icon">🔒</span><input type="password" id="login-senha" placeholder="Sua senha"><button type="button" class="toggle-password" onclick="togglePassword('login-senha', this)">👁️</button></div>
+                    <label class="remember-me"><input type="checkbox" id="remember-me" checked> Lembrar meus dados</label>
+                    <button class="btn-primary" onclick="fazerLogin()">Entrar</button>
+                    <div class="divider">ou</div>
+                    <div class="login-links">
+                        <a href="#" onclick="mostrarCadastro(); return false;">📝 Não tem uma conta? <strong>Cadastre-se</strong></a>
+                        <a href="#" onclick="mostrarRedefinirSenha(); return false;">🔑 Esqueci minha senha</a>
+                    </div>
+                </div>
+                <div style="text-align:center; margin-top:30px; color:rgba(255,255,255,0.4); font-size:12px;">🔒 Seus dados estão seguros • Atendemos Campinas</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cadastro-screen" style="display:none;">
+        <div class="cadastro-fullscreen">
+            <div class="cadastro-card">
+                <h2>Criar sua conta</h2>
+                <div id="cadastro-error" class="error-message" style="display:none;"></div>
+                <div id="cadastro-success" class="success-message" style="display:none;"></div>
+                <div class="input-icon-group"><span class="icon">👤</span><input type="text" id="cadastro-nome" placeholder="Nome completo"></div>
+                <div class="input-icon-group"><span class="icon">📧</span><input type="email" id="cadastro-email" placeholder="Seu melhor e-mail"></div>
+                <div class="input-icon-group"><span class="icon">📱</span><input type="tel" id="cadastro-telefone" placeholder="WhatsApp com DDD (obrigatório)"></div>
+                <div class="input-icon-group password-wrapper"><span class="icon">🔒</span><input type="password" id="cadastro-senha" placeholder="Crie uma senha"><button type="button" class="toggle-password" onclick="togglePassword('cadastro-senha', this)">👁️</button></div>
+                <div class="input-icon-group password-wrapper"><span class="icon">✓</span><input type="password" id="cadastro-confirmar" placeholder="Confirme sua senha"><button type="button" class="toggle-password" onclick="togglePassword('cadastro-confirmar', this)">👁️</button></div>
+                <button class="btn-primary" onclick="fazerCadastro()">Criar conta gratuita</button>
+                <div class="login-links"><a href="#" onclick="mostrarLogin(); return false;">← Já tem uma conta? <strong>Faça login</strong></a></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="redefinir-screen" style="display:none;">
+        <div class="cadastro-fullscreen">
+            <div class="cadastro-card">
+                <h2>🔑 Recuperar Senha</h2>
+                <div id="redefinir-message" class="success-message" style="display:none;"></div>
+                <div id="redefinir-error" class="error-message" style="display:none;"></div>
+                <p style="color:rgba(255,255,255,0.7); font-size:14px; text-align:center; margin-bottom:20px;">Digite seu WhatsApp cadastrado e enviaremos um código de verificação.</p>
+                <div class="input-icon-group"><span class="icon">📱</span><input type="tel" id="redefinir-telefone" placeholder="WhatsApp com DDD (ex: 19999990000)"></div>
+                <button class="btn-primary" onclick="enviarCodigoRedefinir()">📲 Enviar código via WhatsApp</button>
+                <div id="codigo-area" style="display:none; margin-top:20px;">
+                    <div class="input-icon-group"><span class="icon">🔢</span><input type="text" id="codigo-verificacao" placeholder="Código de 6 dígitos" maxlength="6"></div>
+                    <div class="input-icon-group password-wrapper"><span class="icon">🔒</span><input type="password" id="nova-senha" placeholder="Nova senha"><button type="button" class="toggle-password" onclick="togglePassword('nova-senha', this)">👁️</button></div>
+                    <div class="input-icon-group password-wrapper"><span class="icon">✓</span><input type="password" id="confirmar-nova-senha" placeholder="Confirmar nova senha"><button type="button" class="toggle-password" onclick="togglePassword('confirmar-nova-senha', this)">👁️</button></div>
+                    <button class="btn-primary" onclick="confirmarRedefinirSenha()">Redefinir Senha</button>
+                </div>
+                <div class="login-links"><a href="#" onclick="mostrarLogin(); return false;">← Voltar para o login</a></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-content" style="display:none;">
+        <header>
+            <div class="header-container">
+                <div class="logo-text"><span class="piza">PIZA</span> <span class="solucoes">SOLUÇÕES</span></div>
+                <div class="slogan">Serviços | Automação | Qualidade</div>
+            </div>
+        </header>
+
+        <div id="user-info-container" class="container" style="padding-top:10px; padding-bottom:0;">
+            <div class="user-info">
+                <span>👤 Olá, <span id="user-name-display"></span>!</span>
+                <div class="user-actions">
+                    <button class="config-btn" onclick="toggleConfigMenu()">⚙️</button>
+                    <button class="logout-btn" onclick="confirmarLogout()">Sair</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="config-menu" class="config-menu">
+            <button onclick="abrirHistoricoModal()">📜 Histórico</button>
+        </div>
+
+        <div id="historico-modal" class="historico-modal">
+            <div class="historico-modal-content">
+                <div class="historico-modal-header">
+                    <h2>📜 Histórico de Solicitações</h2>
+                    <button class="close-historico-modal" onclick="fecharHistoricoModal()">✕</button>
+                </div>
+                <div id="historico-modal-body" class="historico-modal-body"></div>
+            </div>
+        </div>
+
+        <div class="cart-fab" onclick="abrirModalCarrinho()">
+            <span>🛒</span>
+            <span id="cart-badge" class="cart-badge" style="display:none;">0</span>
+        </div>
+
+        <div id="cart-modal" class="cart-modal" onclick="fecharModalCarrinhoClickFora(event)">
+            <div class="cart-modal-content">
+                <div class="cart-modal-header">
+                    <h2>🛒 Meu Carrinho</h2>
+                    <button class="close-modal" onclick="fecharModalCarrinho()">✕</button>
+                </div>
+                <div id="cart-modal-body"></div>
+            </div>
+        </div>
+
+        <div id="problema-modal" class="problema-modal">
+            <div class="problema-modal-content">
+                <h3>🔍 Descreva seu problema</h3>
+                <textarea id="problema-visita-text" rows="4" placeholder="Ex: A pia da cozinha está vazando, a luz do quarto não acende, o ar condicionado está com mau cheiro..."></textarea>
+                <div class="problema-modal-actions">
+                    <button class="btn-cancelar-modal" onclick="fecharProblemaModal()">Cancelar</button>
+                    <button class="btn-enviar-problema-modal" onclick="enviarProblemaVisita()">📤 Enviar orçamento</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conteúdo principal (Serviços) -->
+        <div id="conteudo-principal">
+            <div class="container" style="padding-top:5px;">
+                <div style="text-align:center;">
+                    <div class="city-badge">📍 Atendemos Campinas</div>
+                    <div class="visita-container">
+                        <div class="visita-info">
+                            <span>🔍 Visita Técnica</span>
+                            <span class="visita-preco">R$ 50,00</span>
+                            <span style="color:rgba(255,255,255,0.6); font-size:12px;">✅ Descontado na contratação</span>
+                        </div>
+                        <div>
+                            <button id="btn-add-visita" class="btn-add-visita" onclick="abrirProblemaModal()">➕ Adicionar</button>
+                            <button id="btn-remove-visita" class="btn-remove-visita" onclick="removerVisita()" style="display:none;">✖ Remover</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="categorias-grid">
+                    <button class="cat-btn" onclick="toggleCategoria('eletrica')">⚡ Elétrica</button>
+                    <button class="cat-btn" onclick="toggleCategoria('hidraulica')">💧 Hidráulica</button>
+                    <button class="cat-btn" onclick="toggleCategoria('automacao')">🏠 Automação</button>
+                    <button class="cat-btn ar" onclick="toggleCategoria('arcondicionado')">❄️ Ar Condicionado</button>
+                    <button class="cat-btn outros" onclick="toggleCategoria('outros')">💬 Outros Serviços</button>
+                </div>
+
+                <!-- Seção Elétrica -->
+                <div id="secao-eletrica" class="servicos-categoria" style="display:none;">
+                    <div class="categoria-header" onclick="toggleSubCategoria('eletrica-content')">
+                        <span>⚡ Serviços Elétricos</span>
+                        <span class="toggle-icon" id="toggle-eletrica-content">▼</span>
+                    </div>
+                    <div id="eletrica-content" class="categoria-content">
+                        <div class="aviso-material"><span>⚠️</span> <span>Mão de obra apenas • Materiais por conta do cliente</span></div>
+                        <div class="sub-categoria-title">🔌 Instalações Básicas</div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Troca de tomadas</div><div class="servico-preco">R$ 100</div><div class="descricao-servico">Até 3 unidades</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Troca de tomadas', 100, -1)">−</button><span id="qty-Troca de tomadas">0</span><button class="plus" onclick="alterarQuantidade('Troca de tomadas', 100, 1)">+</button></div></div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Troca de interruptores</div><div class="servico-preco">R$ 100</div><div class="descricao-servico">Até 3 unidades</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Troca de interruptores', 100, -1)">−</button><span id="qty-Troca de interruptores">0</span><button class="plus" onclick="alterarQuantidade('Troca de interruptores', 100, 1)">+</button></div></div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Instalação de tomadas</div><div class="servico-preco">R$ 100</div><div class="descricao-servico">Até 2 unidades</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Instalação de tomadas', 100, -1)">−</button><span id="qty-Instalação de tomadas">0</span><button class="plus" onclick="alterarQuantidade('Instalação de tomadas', 100, 1)">+</button></div></div>
+                        <div class="sub-categoria-title">💡 Iluminação</div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Instalação de plafon</div><div class="servico-preco">R$ 110</div><div class="descricao-servico">Até 2 unidades</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Instalação de plafon', 110, -1)">−</button><span id="qty-Instalação de plafon">0</span><button class="plus" onclick="alterarQuantidade('Instalação de plafon', 110, 1)">+</button></div></div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Instalação de spots</div><div class="servico-preco">R$ 90</div><div class="descricao-servico">Até 2 unidades</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Instalação de spots', 90, -1)">−</button><span id="qty-Instalação de spots">0</span><button class="plus" onclick="alterarQuantidade('Instalação de spots', 90, 1)">+</button></div></div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Perfil de LED</div><div class="servico-preco">R$ 100/m</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Perfil de LED', 100, -1)">−</button><span id="qty-Perfil de LED">0</span><button class="plus" onclick="alterarQuantidade('Perfil de LED', 100, 1)">+</button></div></div>
+                        <div class="sub-categoria-title">🌀 Equipamentos</div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Instalação de chuveiro</div><div class="servico-preco">R$ 120</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Instalação de chuveiro', 120, -1)">−</button><span id="qty-Instalação de chuveiro">0</span><button class="plus" onclick="alterarQuantidade('Instalação de chuveiro', 120, 1)">+</button></div></div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Ventilador de teto</div><div class="servico-preco">R$ 150</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Ventilador de teto', 150, -1)">−</button><span id="qty-Ventilador de teto">0</span><button class="plus" onclick="alterarQuantidade('Ventilador de teto', 150, 1)">+</button></div></div>
+                        <div class="sub-categoria-title">⚙️ Quadro & Disjuntores</div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Troca de disjuntor</div><div class="servico-preco">R$ 150</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Troca de disjuntor', 150, -1)">−</button><span id="qty-Troca de disjuntor">0</span><button class="plus" onclick="alterarQuantidade('Troca de disjuntor', 150, 1)">+</button></div></div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Revisão simples de quadro</div><div class="servico-preco">R$ 250</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Revisão simples de quadro', 250, -1)">−</button><span id="qty-Revisão simples de quadro">0</span><button class="plus" onclick="alterarQuantidade('Revisão simples de quadro', 250, 1)">+</button></div></div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Revisão completa</div><div class="servico-preco">Sob consulta</div></div><div class="quantidade-control"><button style="background:#0a4d8c; color:white; border:none; border-radius:40px; padding:8px 16px; cursor:pointer;" onclick="solicitarConsulta('Revisão completa de elétrica')">📞 Solicitar</button></div></div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Passagem de circuitos elétricos</div><div class="servico-preco">Sob consulta</div><div class="descricao-servico">Abertura de canaleta, passa fio e instalação</div></div><div class="quantidade-control"><button style="background:#0a4d8c; color:white; border:none; border-radius:40px; padding:8px 16px; cursor:pointer;" onclick="solicitarConsulta('Passagem de circuitos elétricos')">📞 Solicitar</button></div></div>
+                    </div>
+                </div>
+
+                <!-- Seção Hidráulica -->
+                <div id="secao-hidraulica" class="servicos-categoria" style="display:none;">
+                    <div class="categoria-header" onclick="toggleSubCategoria('hidraulica-content')">
+                        <span>💧 Serviços Hidráulicos</span>
+                        <span class="toggle-icon" id="toggle-hidraulica-content">▼</span>
+                    </div>
+                    <div id="hidraulica-content" class="categoria-content">
+                        <div class="aviso-material"><span>⚠️</span> <span>Mão de obra apenas • Materiais por conta do cliente</span></div>
+                        <div class="sub-categoria-title">🚽 Instalações e Reparos</div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Reparo válvula Hydra</div><div class="servico-preco">R$ 90</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Reparo válvula Hydra', 90, -1)">−</button><span id="qty-Reparo válvula Hydra">0</span><button class="plus" onclick="alterarQuantidade('Reparo válvula Hydra', 90, 1)">+</button></div></div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Reparo caixa acoplada</div><div class="servico-preco">R$ 120</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Reparo caixa acoplada', 120, -1)">−</button><span id="qty-Reparo caixa acoplada">0</span><button class="plus" onclick="alterarQuantidade('Reparo caixa acoplada', 120, 1)">+</button></div></div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Boia caixa d'água</div><div class="servico-preco">R$ 90</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Boia caixa d\'água', 90, -1)">−</button><span id="qty-Boia caixa d'água">0</span><button class="plus" onclick="alterarQuantidade('Boia caixa d\'água', 90, 1)">+</button></div></div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Sifão</div><div class="servico-preco">R$ 80</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Sifão', 80, -1)">−</button><span id="qty-Sifão">0</span><button class="plus" onclick="alterarQuantidade('Sifão', 80, 1)">+</button></div></div>
+                        <div class="sub-categoria-title">🔧 Reparos de Registros</div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Reparo de registro de pressão</div><div class="servico-preco">R$ 90</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Reparo de registro de pressão', 90, -1)">−</button><span id="qty-Reparo de registro de pressão">0</span><button class="plus" onclick="alterarQuantidade('Reparo de registro de pressão', 90, 1)">+</button></div></div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Reparo de registro geral de gaveta</div><div class="servico-preco">R$ 150</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Reparo de registro geral de gaveta', 150, -1)">−</button><span id="qty-Reparo de registro geral de gaveta">0</span><button class="plus" onclick="alterarQuantidade('Reparo de registro geral de gaveta', 150, 1)">+</button></div></div>
+                        <div class="sub-categoria-title">🚰 Torneiras</div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Instalação ou troca de torneira simples</div><div class="servico-preco">R$ 80</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Instalação ou troca de torneira simples', 80, -1)">−</button><span id="qty-Instalação ou troca de torneira simples">0</span><button class="plus" onclick="alterarQuantidade('Instalação ou troca de torneira simples', 80, 1)">+</button></div></div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Torneira monocomando</div><div class="servico-preco">R$ 150</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Torneira monocomando', 150, -1)">−</button><span id="qty-Torneira monocomando">0</span><button class="plus" onclick="alterarQuantidade('Torneira monocomando', 150, 1)">+</button></div></div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Torneira gourmet</div><div class="servico-preco">R$ 180</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Torneira gourmet', 180, -1)">−</button><span id="qty-Torneira gourmet">0</span><button class="plus" onclick="alterarQuantidade('Torneira gourmet', 180, 1)">+</button></div></div>
+                    </div>
+                </div>
+
+                <!-- Seção Automação -->
+                <div id="secao-automacao" class="servicos-categoria" style="display:none;">
+                    <div class="categoria-header" onclick="toggleSubCategoria('automacao-content')">
+                        <span>🏠 Automação Residencial</span>
+                        <span class="toggle-icon" id="toggle-automacao-content">▼</span>
+                    </div>
+                    <div id="automacao-content" class="categoria-content">
+                        <div class="aviso-material"><span>⚠️</span> <span>Mão de obra apenas • Equipamentos por conta do cliente</span></div>
+                        <div class="sub-categoria-title">💡 Iluminação Inteligente</div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Interruptor smart WiFi</div><div class="servico-preco">R$ 120</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Interruptor smart WiFi', 120, -1)">−</button><span id="qty-Interruptor smart WiFi">0</span><button class="plus" onclick="alterarQuantidade('Interruptor smart WiFi', 120, 1)">+</button></div></div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Lâmpada inteligente RGB</div><div class="servico-preco">R$ 90</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Lâmpada inteligente RGB', 90, -1)">−</button><span id="qty-Lâmpada inteligente RGB">0</span><button class="plus" onclick="alterarQuantidade('Lâmpada inteligente RGB', 90, 1)">+</button></div></div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Fita LED RGB controlável</div><div class="servico-preco">R$ 120/m</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Fita LED RGB controlável', 120, -1)">−</button><span id="qty-Fita LED RGB controlável">0</span><button class="plus" onclick="alterarQuantidade('Fita LED RGB controlável', 120, 1)">+</button></div></div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Sensor de presença inteligente</div><div class="servico-preco">R$ 110</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Sensor de presença inteligente', 110, -1)">−</button><span id="qty-Sensor de presença inteligente">0</span><button class="plus" onclick="alterarQuantidade('Sensor de presença inteligente', 110, 1)">+</button></div></div>
+                        <div class="sub-categoria-title">🎛️ Controle e Conforto</div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Controle cortina elétrica</div><div class="servico-preco">R$ 200</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Controle cortina elétrica', 200, -1)">−</button><span id="qty-Controle cortina elétrica">0</span><button class="plus" onclick="alterarQuantidade('Controle cortina elétrica', 200, 1)">+</button></div></div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Tomada inteligente</div><div class="servico-preco">R$ 100</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Tomada inteligente', 100, -1)">−</button><span id="qty-Tomada inteligente">0</span><button class="plus" onclick="alterarQuantidade('Tomada inteligente', 100, 1)">+</button></div></div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Kit automação básico</div><div class="servico-preco">Sob consulta</div></div><div class="quantidade-control"><button style="background:#0a4d8c; color:white; border:none; border-radius:40px; padding:8px 16px; cursor:pointer;" onclick="solicitarConsulta('Kit automação residencial')">📞 Consultar</button></div></div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Projeto completo</div><div class="servico-preco">Sob consulta</div></div><div class="quantidade-control"><button style="background:#0a4d8c; color:white; border:none; border-radius:40px; padding:8px 16px; cursor:pointer;" onclick="solicitarConsulta('Projeto completo de automação')">📞 Solicitar</button></div></div>
+                    </div>
+                </div>
+
+                <!-- Seção Ar Condicionado -->
+                <div id="secao-arcondicionado" class="servicos-categoria" style="display:none;">
+                    <div class="categoria-header" onclick="toggleSubCategoria('arcondicionado-content')">
+                        <span>❄️ Ar Condicionado</span>
+                        <span class="toggle-icon" id="toggle-arcondicionado-content">▼</span>
+                    </div>
+                    <div id="arcondicionado-content" class="categoria-content">
+                        <div class="arcond-banner">
+                            <div class="arcond-icon">❄️</div>
+                            <div class="arcond-text"><strong>Limpeza e Higienização Profissional</strong> Eliminação de fungos, bactérias e mau cheiro. Maior eficiência e vida útil do seu aparelho. Produtos de limpeza inclusos no valor.</div>
+                        </div>
+                        <div class="sub-categoria-title">🧹 Limpeza de Ar Condicionado</div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Limpeza 9 a 12 mil BTUs</div><div class="servico-preco">R$ 180</div><div class="descricao-servico">Limpeza completa do aparelho • Split e janela</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Limpeza Ar Condicionado 9 a 12 mil BTUs', 180, -1)">−</button><span id="qty-Limpeza Ar Condicionado 9 a 12 mil BTUs">0</span><button class="plus" onclick="alterarQuantidade('Limpeza Ar Condicionado 9 a 12 mil BTUs', 180, 1)">+</button></div></div>
+                        <div class="card"><div class="servico-info"><div class="servico-nome">Limpeza 18 a 24 mil BTUs</div><div class="servico-preco">R$ 220</div><div class="descricao-servico">Limpeza completa do aparelho • Split e janela</div></div><div class="quantidade-control"><button class="minus" onclick="alterarQuantidade('Limpeza Ar Condicionado 18 a 24 mil BTUs', 220, -1)">−</button><span id="qty-Limpeza Ar Condicionado 18 a 24 mil BTUs">0</span><button class="plus" onclick="alterarQuantidade('Limpeza Ar Condicionado 18 a 24 mil BTUs', 220, 1)">+</button></div></div>
+                    </div>
+                </div>
+
+                <!-- Seção Outros Serviços -->
+                <div id="secao-outros" class="servicos-categoria" style="display:none;">
+                    <div class="categoria-header" onclick="toggleSubCategoria('outros-content')">
+                        <span>💬 Outros Serviços</span>
+                        <span class="toggle-icon" id="toggle-outros-content">▼</span>
+                    </div>
+                    <div id="outros-content" class="categoria-content">
+                        <div class="outros-servicos-content">
+                            <div class="outros-descricao">Não encontrou o serviço que precisa? Descreva detalhadamente e nossa equipe entrará em contato com um orçamento personalizado.</div>
+                            <textarea id="descricao-outros-servicos" class="outros-textarea" rows="4" placeholder="Exemplo: Preciso instalar uma tomada 220V, trocar o vidro da janela, instalar ar condicionado, etc..."></textarea>
+                            <button class="btn-outros-enviar" onclick="enviarOutrosServicos()">📤 Solicitar orçamento personalizado</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="observacao-container">
+                    <label>⚠️ Condições especiais (podem gerar reajuste)</label>
+                    <div style="display:flex; align-items:center; gap:10px; cursor:pointer;" onclick="toggleObservacao()">
+                        <input type="checkbox" id="check-observacao">
+                        <span>☑️ Marque se o local tem condições especiais</span>
+                    </div>
+                    <div id="opcoes-observacao" style="display:none;">
+                        <div class="observacao-opcoes">
+                            <div class="opcao-tag" onclick="selecionarOpcao(this)">🏠 Pé direito alto (+3m)</div>
+                            <div class="opcao-tag" onclick="selecionarOpcao(this)">🏢 Andar alto sem elevador</div>
+                            <div class="opcao-tag" onclick="selecionarOpcao(this)">🚧 Acesso restrito/difícil</div>
+                            <div class="opcao-tag" onclick="selecionarOpcao(this)">📍 Local afastado</div>
+                            <div class="opcao-tag" onclick="selecionarOpcao(this)">⚙️ Estrutura não padronizada</div>
+                            <div class="opcao-tag" onclick="selecionarOpcao(this)">🪜 Necessita equipamento especial</div>
+                        </div>
+                        <textarea id="observacao-textarea" class="observacao-textarea" rows="2" placeholder="Descreva outras condições especiais..." oninput="salvarSessao()"></textarea>
+                    </div>
+                </div>
+
+                <div class="contato-rodape">
+                    <p>📞 Fale diretamente com nossos especialistas</p>
+                    <div class="contato-buttons">
+                        <button class="contato-btn" onclick="contatoDireto('Leandro', '5519988712778')">📱 Leandro Piza</button>
+                        <button class="contato-btn" onclick="contatoDireto('Eduardo', '5519992060400')">📱 Eduardo Ostroschi</button>
+                    </div>
+                </div>
+
+                <div class="footer-pagamento">
+                    <div class="titulo">Formas de pagamento</div>
+                    <div class="icones">
+                        <div class="icone-item"><span>⬡</span> PIX</div>
+                        <div class="icone-item"><span>💵</span> Dinheiro</div>
+                        <div class="icone-item"><span>💳</span> Débito</div>
+                        <div class="icone-item"><span>💳</span> Crédito</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sistema de persistência melhorado
+        var usuarios = [];
+        var usuarioLogado = null;
+        var carrinho = [];
+        var visitaTecnica = false;
+        var descricaoProblema = "";
+        var observacaoAtiva = false;
+        var opcoesSelecionadas = [];
+        var codigoRedefinir = "";
+        var emailRedefinir = "";
+        var isAppMode = false;
+        var categoriaAtiva = null;
+        var historicoServicos = [];
+
+        var todosServicos = [
+            'Troca de tomadas','Troca de interruptores','Instalação de tomadas',
+            'Instalação de plafon','Instalação de spots','Perfil de LED',
+            'Instalação de chuveiro','Ventilador de teto','Troca de disjuntor',
+            'Revisão simples de quadro','Instalação de Vaso sanitário','Reparo válvula Hydra',
+            'Reparo caixa acoplada',"Boia caixa d'água",'Sifão',
+            'Reparo de registro de pressão','Reparo de registro geral de gaveta',
+            'Instalação ou troca de torneira simples','Torneira monocomando','Torneira gourmet',
+            'Interruptor smart WiFi','Lâmpada inteligente RGB','Fita LED RGB controlável',
+            'Sensor de presença inteligente','Controle cortina elétrica','Tomada inteligente',
+            'Limpeza Ar Condicionado 9 a 12 mil BTUs','Limpeza Ar Condicionado 18 a 24 mil BTUs'
+        ];
+
+        function salvarHistorico() {
+            if (usuarioLogado) {
+                localStorage.setItem('piza_historico_' + usuarioLogado.nome, JSON.stringify(historicoServicos));
+            }
+        }
+
+        function carregarHistorico() {
+            if (usuarioLogado) {
+                var saved = localStorage.getItem('piza_historico_' + usuarioLogado.nome);
+                if (saved) {
+                    historicoServicos = JSON.parse(saved);
+                } else {
+                    historicoServicos = [];
+                }
+            }
+        }
+
+        function removerItemHistorico(id) {
+            if (confirm("❓ Tem certeza que deseja remover este item do histórico?")) {
+                historicoServicos = historicoServicos.filter(function(item) {
+                    return item.id !== id;
+                });
+                salvarHistorico();
+                renderizarModalHistorico();
+            }
+        }
+
+        function adicionarAoServicos(problemaTexto) {
+            var dataAtual = new Date();
+            var dataFormatada = dataAtual.toLocaleDateString('pt-BR') + ' ' + dataAtual.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+            
+            var servicosLista = carrinho.map(function(item) {
+                return item.nome + ' (' + item.quantidade + 'x R$ ' + item.preco.toFixed(2) + ')';
+            });
+            
+            if (problemaTexto) {
+                servicosLista.push('Problema relatado: ' + problemaTexto);
+            }
+            
+            var novoHistorico = {
+                id: Date.now(),
+                data: dataFormatada,
+                servicos: servicosLista,
+                total: calcularTotal(),
+                visitaTecnica: visitaTecnica,
+                status: 'Orçamento enviado'
+            };
+            
+            historicoServicos.unshift(novoHistorico);
+            if (historicoServicos.length > 20) historicoServicos.pop();
+            salvarHistorico();
+        }
+
+        function renderizarModalHistorico() {
+            var container = document.getElementById('historico-modal-body');
+            if (!container) return;
+            
+            if (historicoServicos.length === 0) {
+                container.innerHTML = '<div class="empty-historico">📭 Nenhum orçamento enviado ainda.<br><br>Adicione serviços ao carrinho e envie seu primeiro orçamento!</div>';
+                return;
+            }
+            
+            var html = '';
+            historicoServicos.forEach(function(item) {
+                html += `
+                    <div class="historico-item">
+                        <button class="delete-historico" onclick="removerItemHistorico(${item.id})">✕</button>
+                        <div class="historico-header">
+                            <span class="historico-data">📅 ${item.data}</span>
+                            <span class="historico-status">✅ ${item.status}</span>
+                        </div>
+                        <div class="historico-servicos">
+                            ${item.servicos.map(function(s) { return '• ' + s; }).join('<br>')}
+                        </div>
+                        <div class="historico-total">💰 Total: R$ ${item.total.toFixed(2)}</div>
+                        ${item.visitaTecnica ? '<div style="font-size:11px; color:#ffd966; margin-top:8px;">🔍 Visita Técnica incluída (+R$ 50,00)</div>' : ''}
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function abrirHistoricoModal() {
+            renderizarModalHistorico();
+            document.getElementById('historico-modal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            toggleConfigMenu();
+        }
+
+        function fecharHistoricoModal() {
+            document.getElementById('historico-modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function salvarSessao() {
+            if (!usuarioLogado) return;
+            var sessao = {
+                usuario: usuarioLogado, carrinho: carrinho, visitaTecnica: visitaTecnica,
+                descricaoProblema: descricaoProblema, observacaoAtiva: observacaoAtiva,
+                opcoesSelecionadas: opcoesSelecionadas,
+                opcaoTexto: document.getElementById('observacao-textarea') ? document.getElementById('observacao-textarea').value : '',
+                categoriaAtiva: categoriaAtiva, timestamp: Date.now()
+            };
+            localStorage.setItem('piza_sessao_atual', JSON.stringify(sessao));
+            sessionStorage.setItem('piza_sessao_atual', JSON.stringify(sessao));
+        }
+
+        function restaurarSessao() {
+            var sessaoData = sessionStorage.getItem('piza_sessao_atual') || localStorage.getItem('piza_sessao_atual');
+            if (!sessaoData) return false;
+            try {
+                var sessao = JSON.parse(sessaoData);
+                if (Date.now() - sessao.timestamp < 7200000) {
+                    usuarioLogado = sessao.usuario; carrinho = sessao.carrinho || [];
+                    visitaTecnica = sessao.visitaTecnica || false; descricaoProblema = sessao.descricaoProblema || "";
+                    observacaoAtiva = sessao.observacaoAtiva || false; opcoesSelecionadas = sessao.opcoesSelecionadas || [];
+                    categoriaAtiva = sessao.categoriaAtiva || null;
+                    if (observacaoAtiva) {
+                        var co = document.getElementById('check-observacao'); if (co) co.checked = true;
+                        var oo = document.getElementById('opcoes-observacao'); if (oo) oo.style.display = 'block';
+                        document.querySelectorAll('.opcao-tag').forEach(function(tag) { if (opcoesSelecionadas.includes(tag.textContent.trim())) tag.classList.add('selected'); });
+                    }
+                    if (sessao.opcaoTexto) { var ot = document.getElementById('observacao-textarea'); if (ot) ot.value = sessao.opcaoTexto; }
+                    if (categoriaAtiva) {
+                        var secao = document.getElementById('secao-' + categoriaAtiva);
+                        if (secao) {
+                            secao.style.display = 'block';
+                            var contentId = categoriaAtiva + '-content';
+                            var contentDiv = document.getElementById(contentId);
+                            if (contentDiv && !contentDiv.classList.contains('open')) {
+                                toggleSubCategoria(contentId);
+                            }
+                        }
+                    }
+                    return true;
+                }
+            } catch(e) {}
+            return false;
+        }
+
+        function limparSessao() { localStorage.removeItem('piza_sessao_atual'); sessionStorage.removeItem('piza_sessao_atual'); }
+        function abrirWhatsApp(mensagem, numero) { numero = numero || '5519988712778'; window.open('https://wa.me/' + numero.replace(/\D/g,'') + '?text=' + encodeURIComponent(mensagem), '_blank'); salvarSessao(); }
+
+        function toggleConfigMenu() {
+            var menu = document.getElementById('config-menu');
+            menu.classList.toggle('show');
+        }
+
+        function atualizarBadgeCarrinho() {
+            var badge = document.getElementById('cart-badge');
+            var totalItens = carrinho.reduce(function(a,b){ return a + b.quantidade; }, 0);
+            if (totalItens > 0) {
+                badge.style.display = 'flex';
+                badge.innerText = totalItens;
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function abrirModalCarrinho() {
+            var modal = document.getElementById('cart-modal');
+            renderizarModalCarrinho();
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function fecharModalCarrinho() {
+            var modal = document.getElementById('cart-modal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function fecharModalCarrinhoClickFora(event) {
+            if (event.target === document.getElementById('cart-modal')) {
+                fecharModalCarrinho();
+            }
+        }
+
+        function renderizarModalCarrinho() {
+            var body = document.getElementById('cart-modal-body');
+            if (carrinho.length === 0) {
+                body.innerHTML = '<div class="empty-cart-modal">🛒 Seu carrinho está vazio<br><br>Adicione serviços usando os botões +</div>';
+                return;
+            }
+            
+            var itemsHTML = '<div class="cart-modal-items">';
+            carrinho.forEach(function(item) {
+                itemsHTML += `
+                    <div class="cart-modal-item">
+                        <div class="cart-modal-item-info">
+                            <h4>${item.nome}</h4>
+                            <p>R$ ${item.preco.toFixed(2)} cada</p>
+                        </div>
+                        <div class="cart-modal-item-actions">
+                            <button onclick="alterarQuantidadeModal('${item.nome}', ${item.preco}, -1)" style="background:#c0392b; color:white;">−</button>
+                            <span style="min-width:30px; text-align:center; font-weight:bold;">${item.quantidade}</span>
+                            <button onclick="alterarQuantidadeModal('${item.nome}', ${item.preco}, 1)" style="background:#0a4d8c; color:white;">+</button>
+                            <button onclick="removerItemModal('${item.nome}')" style="background:#e67e22; color:white;">✕</button>
+                        </div>
+                    </div>
+                `;
+            });
+            itemsHTML += '</div>';
+            
+            var total = calcularTotal();
+            itemsHTML += `
+                <div class="cart-modal-total">💰 TOTAL: R$ ${total.toFixed(2)}</div>
+                <div class="cart-modal-actions">
+                    <button class="btn-whatsapp-modal" onclick="enviarOrcamentoModal()">📲 Enviar orçamento</button>
+                    <button class="btn-clear-modal" onclick="limparCarrinhoModal()">🗑️ Esvaziar</button>
+                </div>
+            `;
+            
+            body.innerHTML = itemsHTML;
+        }
+
+        function alterarQuantidadeModal(nome, preco, delta) {
+            alterarQuantidade(nome, preco, delta);
+            renderizarModalCarrinho();
+            atualizarBadgeCarrinho();
+        }
+
+        function removerItemModal(nome) {
+            removerItem(nome);
+            renderizarModalCarrinho();
+            atualizarBadgeCarrinho();
+        }
+
+        function limparCarrinhoModal() {
+            if(carrinho.length === 0){ alert("⚠️ Carrinho já está vazio."); return; }
+            if(confirm("🗑️ Tem certeza que deseja limpar todo o carrinho?")){
+                carrinho = [];
+                atualizarContadores();
+                renderizarModalCarrinho();
+                atualizarBadgeCarrinho();
+                salvarSessao();
+            }
+        }
+
+        function enviarOrcamentoModal() {
+            fecharModalCarrinho();
+            enviarOrcamento();
+        }
+
+        function fecharTodasCategorias() {
+            var categorias = ['eletrica', 'hidraulica', 'automacao', 'arcondicionado', 'outros'];
+            categorias.forEach(function(cat) {
+                var secao = document.getElementById('secao-' + cat);
+                if (secao) secao.style.display = 'none';
+            });
+        }
+
+        function toggleCategoria(categoria) {
+            if (categoriaAtiva === categoria) {
+                fecharTodasCategorias();
+                categoriaAtiva = null;
+            } else {
+                fecharTodasCategorias();
+                var secao = document.getElementById('secao-' + categoria);
+                if (secao) {
+                    secao.style.display = 'block';
+                    var contentId = categoria + '-content';
+                    var contentDiv = document.getElementById(contentId);
+                    if (contentDiv && !contentDiv.classList.contains('open')) {
+                        toggleSubCategoria(contentId);
+                    }
+                    categoriaAtiva = categoria;
+                }
+            }
+            salvarSessao();
+        }
+
+        function toggleSubCategoria(contentId) {
+            var content = document.getElementById(contentId);
+            if (!content) return;
+            var toggleIcon = document.getElementById('toggle-' + contentId);
+            content.classList.toggle('open');
+            if (toggleIcon) {
+                toggleIcon.innerHTML = content.classList.contains('open') ? '▲' : '▼';
+            }
+        }
+
+        function abrirProblemaModal() {
+            document.getElementById('problema-modal').style.display = 'flex';
+        }
+
+        function fecharProblemaModal() {
+            document.getElementById('problema-modal').style.display = 'none';
+            document.getElementById('problema-visita-text').value = '';
+        }
+
+        function enviarProblemaVisita() {
+            var problema = document.getElementById('problema-visita-text').value.trim();
+            if (!problema) {
+                alert("⚠️ Por favor, descreva o problema que está enfrentando.");
+                return;
+            }
+            descricaoProblema = problema;
+            visitaTecnica = true;
+            atualizarVisita();
+            fecharProblemaModal();
+            enviarOrcamento();
+        }
+
+        function enviarOutrosServicos() {
+            var descricao = document.getElementById('descricao-outros-servicos').value.trim();
+            if (!descricao) { alert("⚠️ Por favor, descreva o serviço que você precisa."); return; }
+            var msg = '🏠 *PIZA SOLUÇÕES - ORÇAMENTO PERSONALIZADO*\n\n👤 *Cliente:* ' + usuarioLogado.nome + '\n\n📋 *DESCRIÇÃO DO QUE PRECISA:*\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n' + descricao + '\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n';
+            if (visitaTecnica) msg += '🔍 *Visita Técnica:* Sim (R$ 50,00 - descontado na contratação)\n\n';
+            if (observacaoAtiva && opcoesSelecionadas.length > 0) { msg += '⚠️ *Condições especiais:*\n'; opcoesSelecionadas.forEach(function(op) { msg += '• ' + op + '\n'; }); msg += '\n'; }
+            msg += '📞 Entraremos em contato com um orçamento personalizado!\n✨ Obrigado pela preferência!';
+            abrirWhatsApp(msg);
+            document.getElementById('descricao-outros-servicos').value = '';
+            
+            var dataAtual = new Date();
+            var dataFormatada = dataAtual.toLocaleDateString('pt-BR') + ' ' + dataAtual.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+            historicoServicos.unshift({
+                id: Date.now(),
+                data: dataFormatada,
+                servicos: ['Solicitação personalizada: ' + descricao],
+                total: 0,
+                visitaTecnica: visitaTecnica,
+                status: 'Orçamento personalizado solicitado'
+            });
+            salvarHistorico();
+        }
+
+        function togglePassword(inputId, btn) {
+            var input = document.getElementById(inputId);
+            input.type = input.type === 'password' ? 'text' : 'password';
+            btn.textContent = input.type === 'password' ? '👁️' : '🙈';
+        }
+
+        function carregarUsuarios() {
+            var saved = localStorage.getItem('piza_usuarios');
+            if (saved) { 
+                usuarios = JSON.parse(saved); 
+            } else { 
+                // Criar um usuário demo para teste
+                usuarios = [
+                    {nome: "Cliente Teste", senha: "1234", email: "teste@email.com", telefone: "19999990000"}
+                ];
+                salvarUsuarios();
+            }
+        }
+        
+        function salvarUsuarios() { 
+            localStorage.setItem('piza_usuarios', JSON.stringify(usuarios));
+            // Backup adicional
+            try {
+                sessionStorage.setItem('piza_usuarios_backup', JSON.stringify(usuarios));
+            } catch(e) {}
+        }
+
+        function mostrarLogin() { 
+            isAppMode=false; 
+            document.getElementById('login-screen').style.display='block'; 
+            document.getElementById('cadastro-screen').style.display='none'; 
+            document.getElementById('redefinir-screen').style.display='none'; 
+            document.getElementById('app-content').style.display='none'; 
+            document.body.classList.remove('app-mode'); 
+            history.pushState({page:'login'},null,window.location.href);
+            
+            // Tentar restaurar dados de login salvos
+            var savedUser = localStorage.getItem('piza_remember_user');
+            if (savedUser) {
+                document.getElementById('login-nome').value = savedUser;
+                document.getElementById('remember-me').checked = true;
+            }
+        }
+        
+        function mostrarCadastro() { 
+            isAppMode=false; 
+            document.getElementById('login-screen').style.display='none'; 
+            document.getElementById('cadastro-screen').style.display='block'; 
+            document.getElementById('redefinir-screen').style.display='none'; 
+            document.getElementById('app-content').style.display='none'; 
+            document.body.classList.remove('app-mode'); 
+            history.pushState({page:'cadastro'},null,window.location.href);
+        }
+        
+        function mostrarRedefinirSenha() { 
+            isAppMode=false; 
+            document.getElementById('login-screen').style.display='none'; 
+            document.getElementById('cadastro-screen').style.display='none'; 
+            document.getElementById('redefinir-screen').style.display='block'; 
+            document.getElementById('app-content').style.display='none'; 
+            document.getElementById('codigo-area').style.display='none'; 
+            document.getElementById('redefinir-message').style.display='none'; 
+            document.getElementById('redefinir-error').style.display='none'; 
+            document.body.classList.remove('app-mode'); 
+            history.pushState({page:'redefinir'},null,window.location.href);
+            
+            var telefoneInput = document.getElementById('redefinir-telefone');
+            if (telefoneInput) {
+                var ultimoUsuario = localStorage.getItem('piza_remember_user');
+                if (ultimoUsuario) {
+                    var usuarioEncontrado = usuarios.find(function(u) { return u.nome === ultimoUsuario; });
+                    if (usuarioEncontrado && usuarioEncontrado.telefone) {
+                        telefoneInput.value = usuarioEncontrado.telefone;
+                    }
+                }
+            }
+        }
+
+        function fazerCadastro() {
+            var nome=document.getElementById('cadastro-nome').value.trim(), email=document.getElementById('cadastro-email').value.trim(), telefone=document.getElementById('cadastro-telefone').value.trim(), senha=document.getElementById('cadastro-senha').value, confirmar=document.getElementById('cadastro-confirmar').value;
+            var errorDiv=document.getElementById('cadastro-error'), successDiv=document.getElementById('cadastro-success');
+            errorDiv.style.display='none'; successDiv.style.display='none';
+            if(!nome||!email||!telefone||!senha){errorDiv.innerText="❌ Preencha todos os campos obrigatórios, incluindo o WhatsApp.";errorDiv.style.display='block';return;}
+            if(senha!==confirmar){errorDiv.innerText="❌ As senhas não coincidem.";errorDiv.style.display='block';return;}
+            if(senha.length<4){errorDiv.innerText="❌ Senha deve ter pelo menos 4 caracteres.";errorDiv.style.display='block';return;}
+            if(usuarios.find(function(u){return u.nome.toLowerCase()===nome.toLowerCase();})){errorDiv.innerText="❌ Nome já cadastrado.";errorDiv.style.display='block';return;}
+            usuarios.push({nome:nome,senha:senha,email:email,telefone:telefone}); salvarUsuarios();
+            successDiv.innerText="✅ Conta criada com sucesso! Redirecionando..."; successDiv.style.display='block';
+            setTimeout(function(){['cadastro-nome','cadastro-email','cadastro-telefone','cadastro-senha','cadastro-confirmar'].forEach(function(id){document.getElementById(id).value='';});mostrarLogin();},2000);
+        }
+
+        function fazerLogin() {
+            var nome=document.getElementById('login-nome').value.trim(), senha=document.getElementById('login-senha').value;
+            var errorDiv=document.getElementById('login-error'); errorDiv.style.display='none';
+            var usuario=usuarios.find(function(u){return u.nome.toLowerCase()===nome.toLowerCase()&&u.senha===senha;});
+            if(usuario){
+                if(document.getElementById('remember-me').checked){
+                    localStorage.setItem('piza_remember_user', usuario.nome);
+                    localStorage.setItem('piza_remember_pass', btoa(senha)); // salva senha codificada
+                } else {
+                    localStorage.removeItem('piza_remember_user');
+                    localStorage.removeItem('piza_remember_pass');
+                }
+                realizarLogin(usuario);
+            }
+            else{errorDiv.innerText="❌ Nome ou senha incorretos.";errorDiv.style.display='block';}
+        }
+
+        function realizarLogin(usuario) {
+            isAppMode=true; usuarioLogado=usuario;
+            document.getElementById('user-name-display').innerText=usuario.nome;
+            document.getElementById('login-screen').style.display='none'; document.getElementById('cadastro-screen').style.display='none'; document.getElementById('redefinir-screen').style.display='none'; document.getElementById('app-content').style.display='block'; document.body.classList.add('app-mode');
+            document.getElementById('login-nome').value=''; document.getElementById('login-senha').value=''; document.getElementById('login-error').style.display='none';
+            carrinho=[]; visitaTecnica=false; descricaoProblema=""; categoriaAtiva=null;
+            document.getElementById('descricao-outros-servicos').value='';
+            atualizarVisita(); atualizarContadores(); atualizarBadgeCarrinho();
+            carregarHistorico();
+            history.pushState({page:'app',tela:'home'},null,window.location.href);
+        }
+
+        function enviarCodigoRedefinir() {
+            var telefone = document.getElementById('redefinir-telefone').value.trim().replace(/\D/g,'');
+            var errorDiv=document.getElementById('redefinir-error'), messageDiv=document.getElementById('redefinir-message');
+            errorDiv.style.display='none'; messageDiv.style.display='none';
+            if(!telefone){errorDiv.innerText="❌ Digite seu número de WhatsApp.";errorDiv.style.display='block';return;}
+            var usuario=usuarios.find(function(u){return u.telefone && u.telefone.replace(/\D/g,'').slice(-8)===telefone.slice(-8);});
+            if(!usuario){errorDiv.innerText="❌ WhatsApp não encontrado. Verifique o número cadastrado.";errorDiv.style.display='block';return;}
+            codigoRedefinir=Math.floor(100000+Math.random()*900000).toString(); emailRedefinir=usuario.email;
+            var msg='🔑 *PIZA SOLUÇÕES - Recuperação de Senha*\n\nOlá *'+usuario.nome+'*!\n\nSeu código de verificação é:\n\n*'+codigoRedefinir+'*\n\n⏰ Válido por 10 minutos.\n\nCaso não tenha solicitado, ignore esta mensagem.';
+            var numero='55'+telefone;
+            window.open('https://wa.me/'+numero+'?text='+encodeURIComponent(msg),'_blank');
+            messageDiv.innerHTML='✅ Código enviado via WhatsApp! Verifique suas mensagens e insira o código abaixo.'; messageDiv.style.display='block';
+            document.getElementById('codigo-area').style.display='block';
+        }
+
+        function confirmarRedefinirSenha() {
+            var codigo=document.getElementById('codigo-verificacao').value.trim(), novaSenha=document.getElementById('nova-senha').value, confirmar=document.getElementById('confirmar-nova-senha').value;
+            var errorDiv=document.getElementById('redefinir-error'), messageDiv=document.getElementById('redefinir-message'); errorDiv.style.display='none';
+            if(codigo!==codigoRedefinir){errorDiv.innerText="❌ Código incorreto.";errorDiv.style.display='block';return;}
+            if(novaSenha.length<4){errorDiv.innerText="❌ Senha deve ter pelo menos 4 caracteres.";errorDiv.style.display='block';return;}
+            if(novaSenha!==confirmar){errorDiv.innerText="❌ As senhas não coincidem.";errorDiv.style.display='block';return;}
+            var index=usuarios.findIndex(function(u){return u.email===emailRedefinir;});
+            if(index!==-1){usuarios[index].senha=novaSenha;salvarUsuarios();messageDiv.innerText="✅ Senha redefinida! Faça login.";messageDiv.style.display='block';setTimeout(function(){['redefinir-email','codigo-verificacao','nova-senha','confirmar-nova-senha'].forEach(function(id){document.getElementById(id).value='';});document.getElementById('codigo-area').style.display='none';mostrarLogin();},2000);}
+        }
+
+        function logout() {
+            if(usuarioLogado){localStorage.setItem('piza_dados_salvos',JSON.stringify({nome:usuarioLogado.nome,senha:usuarioLogado.senha}));}
+            isAppMode=false; usuarioLogado=null; carrinho=[]; visitaTecnica=false; descricaoProblema=""; categoriaAtiva=null;
+            limparSessao(); document.getElementById('app-content').style.display='none'; document.body.classList.remove('app-mode');
+            var ds=localStorage.getItem('piza_dados_salvos'); if(ds){try{var d=JSON.parse(ds);document.getElementById('login-nome').value=d.nome||'';document.getElementById('login-senha').value=d.senha||'';document.getElementById('remember-me').checked=true;}catch(e){}}
+            mostrarLogin(); history.pushState({page:'login'},null,window.location.href);
+        }
+        function confirmarLogout() { if(confirm("❓ Deseja realmente sair da sua conta?")) logout(); }
+
+        function adicionarVisita(){visitaTecnica=true;atualizarVisita();salvarSessao();}
+        function removerVisita(){visitaTecnica=false;descricaoProblema="";atualizarVisita();salvarSessao();}
+        function atualizarVisita(){var a=document.getElementById('btn-add-visita'),r=document.getElementById('btn-remove-visita');if(a&&r){a.style.display=visitaTecnica?'none':'inline-block';r.style.display=visitaTecnica?'inline-block':'none';}}
+        function toggleObservacao(){var cb=document.getElementById('check-observacao');observacaoAtiva=cb.checked;document.getElementById('opcoes-observacao').style.display=observacaoAtiva?'block':'none';salvarSessao();}
+        function selecionarOpcao(el){if(el.classList.contains('selected')){el.classList.remove('selected');opcoesSelecionadas=opcoesSelecionadas.filter(function(o){return o!==el.textContent.trim();});}else{el.classList.add('selected');opcoesSelecionadas.push(el.textContent.trim());}salvarSessao();}
+
+        function alterarQuantidade(nome, preco, delta) {
+            var index=carrinho.findIndex(function(item){return item.nome===nome;});
+            if(index!==-1){var nq=carrinho[index].quantidade+delta;if(nq<=0)carrinho.splice(index,1);else carrinho[index].quantidade=nq;}
+            else if(delta>0){carrinho.push({nome:nome,preco:preco,quantidade:1});}
+            atualizarContadores(); atualizarBadgeCarrinho(); salvarSessao();
+        }
+        function removerItem(nome){carrinho=carrinho.filter(function(item){return item.nome!==nome;});atualizarContadores();atualizarBadgeCarrinho();salvarSessao();}
+        function limparCarrinho(){if(carrinho.length===0){alert("⚠️ Carrinho já está vazio.");return;}if(confirm("🗑️ Tem certeza que deseja limpar todo o carrinho?")){carrinho=[];atualizarContadores();atualizarBadgeCarrinho();salvarSessao();}}
+        function calcularTotal(){return carrinho.reduce(function(t,i){return t+i.preco*i.quantidade;},0);}
+
+        function atualizarContadores() {
+            todosServicos.forEach(function(nome) {
+                var span=document.getElementById('qty-'+nome);
+                if(span){var item=carrinho.find(function(i){return i.nome===nome;});span.innerText=item?item.quantidade:0;}
+            });
+        }
+
+        function contatoDireto(nome,numero){abrirWhatsApp('Olá '+nome+'! Meu nome é '+usuarioLogado.nome+'. Gostaria de falar sobre os serviços da Piza Soluções.',numero);}
+
+        function enviarOrcamento() {
+            if(carrinho.length===0&&!descricaoProblema){alert("⚠️ Adicione serviços ao carrinho ou descreva um problema.");return;}
+            var obsTexto=document.getElementById('observacao-textarea').value;
+            var msg='🏠 *PIZA SOLUÇÕES - ORÇAMENTO*\n\n👤 *Cliente:* '+usuarioLogado.nome+'\n\n';
+            if(carrinho.length>0){msg+='📋 *SERVIÇOS SOLICITADOS:*\n';carrinho.forEach(function(item){msg+='• '+item.nome+': '+item.quantidade+'x R$ '+item.preco.toFixed(2)+' = R$ '+(item.preco*item.quantidade).toFixed(2)+'\n';});msg+='\n💰 *TOTAL: R$ '+calcularTotal().toFixed(2)+'*\n\n';}
+            if(descricaoProblema) msg+='📋 *Problema relatado:* '+descricaoProblema+'\n\n';
+            if(visitaTecnica) msg+='🔍 *Visita Técnica:* Sim (R$ 50,00 - descontado na contratação)\n\n';
+            if(observacaoAtiva&&opcoesSelecionadas.length>0){msg+='⚠️ *Condições especiais:*\n'+opcoesSelecionadas.map(function(op){return '• '+op;}).join('\n')+'\n\n';}
+            if(observacaoAtiva&&obsTexto) msg+='📝 *Observações:* '+obsTexto+'\n\n';
+            msg+='━─━─━─━─━─━─━─━─━─━─━─━─━\n⚠️ Valores referem-se APENAS à MÃO DE OBRA.\n📦 Materiais por conta do cliente.';
+            msg+='\n━─━─━─━─━─━─━─━─━─━─━─━─━\n\n⏰ Orçamento válido por 7 dias\n✨ Obrigado pela preferência!';
+            salvarSessao(); abrirWhatsApp(msg);
+            
+            adicionarAoServicos(descricaoProblema);
+            
+            carrinho = [];
+            atualizarContadores();
+            atualizarBadgeCarrinho();
+            descricaoProblema = "";
+            visitaTecnica = false;
+            atualizarVisita();
+            salvarSessao();
+        }
+
+        function solicitarConsulta(servico){var msg='🏠 *PIZA SOLUÇÕES - CONSULTA*\n\n👤 *Cliente:* '+usuarioLogado.nome+'\n\n📋 *Serviço de interesse:* '+servico+'\n\n━─━─━─━─━─━─━─━─━─━─━─━─━\n⚠️ Os valores são apenas para mão de obra.\n📦 Materiais são por conta do cliente.\n━─━─━─━─━─━─━─━─━─━─━─━─━';salvarSessao();abrirWhatsApp(msg);}
+
+        // Inicialização - NÃO APAGA OS DADOS!
+        document.addEventListener('DOMContentLoaded', function() {
+            // NÃO REMOVEMOS NADA - apenas carregamos os dados existentes
+            carregarUsuarios();
+            mostrarLogin();
+            
+            // Tentar preencher login com dados salvos
+            var savedUser = localStorage.getItem('piza_remember_user');
+            var savedPass = localStorage.getItem('piza_remember_pass');
+            if (savedUser && savedPass) {
+                document.getElementById('login-nome').value = savedUser;
+                try {
+                    document.getElementById('login-senha').value = atob(savedPass);
+                } catch(e) {}
+                document.getElementById('remember-me').checked = true;
+                
+                // Tentar login automático
+                setTimeout(function() {
+                    var usuario = usuarios.find(function(u) { return u.nome === savedUser; });
+                    if (usuario) {
+                        realizarLogin(usuario);
+                    }
+                }, 100);
+            }
+            
+            window.addEventListener('popstate', function() {
+                if(isAppMode && usuarioLogado){
+                    if(confirm("❓ Deseja sair da sua conta?")) logout();
+                    else history.pushState({page:'app',tela:'home'}, null, window.location.href);
+                } else if(document.getElementById('cadastro-screen').style.display === 'block') {
+                    mostrarLogin();
+                } else if(document.getElementById('redefinir-screen').style.display === 'block') {
+                    mostrarLogin();
+                }
+            });
+            if(!history.state) history.replaceState({page:'login'}, null, window.location.href);
+        });
+    </script>
+</body>
+</html>
